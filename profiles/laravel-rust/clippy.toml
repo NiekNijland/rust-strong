@@ -1,0 +1,22 @@
+msrv = "1.99"
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-indexing-slicing-in-tests = true
+allow-print-in-tests = true
+allow-dbg-in-tests = true
+cognitive-complexity-threshold = 15
+too-many-arguments-threshold = 5
+too-many-lines-threshold = 80
+type-complexity-threshold = 150
+excessive-nesting-threshold = 4
+avoid-breaking-exported-api = false
+doc-valid-idents = ["Laravel", "Inertia", "PostgreSQL", "OpenTelemetry", ".."]
+disallowed-methods = [
+    { path = "std::thread::sleep", reason = "blocks the runtime; use laravel time helpers or tokio::time::sleep" },
+    { path = "std::env::set_var", reason = "unsound in multithreaded programs" },
+    { path = "std::time::SystemTime::now", reason = "read the clock through laravel::now() so tests can travel in time" },
+]
+disallowed-types = [
+    { path = "std::collections::HashMap", reason = "iteration order is random; use BTreeMap or IndexMap where order is observable", allow-invalid = true },
+]
