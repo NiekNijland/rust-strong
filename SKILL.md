@@ -31,6 +31,7 @@ High bar, zero warnings, every rule enforced by a tool. If a rule cannot be enfo
 |---|---|---|
 | 1 | `cargo fmt --all --check` | Pint |
 | 2 | `cargo clippy --workspace --all-targets --all-features --locked -- -D warnings` | PHPStan + Rector |
+| 2b | `cargo clippy --workspace --lib --bins --locked -- -D warnings` (default features, no tests) | dead code that only test/feature code uses |
 | 3 | `cargo nextest run --workspace --all-features --locked` | PHPUnit |
 | 4 | `cargo test --workspace --doc --all-features --locked` | doc examples are tests |
 | 5 | `RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --all-features --locked` | broken links, missing docs |

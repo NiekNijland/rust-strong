@@ -7,6 +7,7 @@ step() { printf '\n==> %s\n' "$1"; }
 
 step "fmt";        cargo fmt --all --check
 step "clippy";     cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+step "clippy-default";  cargo clippy --workspace --lib --bins --locked -- -D warnings
 step "tests";      cargo nextest run --workspace --all-features --locked
 step "doctests";   cargo test --workspace --doc --all-features --locked
 step "docs";       RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --all-features --locked
